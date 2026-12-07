@@ -58,6 +58,7 @@ $("#books").innerHTML = C.books.map(b => `
 const tex = EX.trigger || [];
 $("#teaser").innerHTML = tex.slice(3, 5).map(p => `<p>${esc(p.x)}</p>`).join("");
 $("#bio").textContent = C.authorBio;
+if (C.goodreadsUrl) { const gr = $("#goodreads"); gr.href = C.goodreadsUrl; gr.style.display = ""; }
 $("#yr").textContent = new Date().getFullYear();
 const arcBtn = document.querySelector("#advance-readers .btn");
 arcBtn.href = C.arcUrl; arcBtn.target = "_blank"; arcBtn.rel = "noopener";

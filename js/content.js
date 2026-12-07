@@ -9,6 +9,7 @@ window.HALCYON = {
   tagline: "A techno-thriller trilogy",
   arcUrl: "https://tally.so/r/bZWW9L",   // Trigger ARC team sign-up (Tally)
   newsletterUrl: "https://tally.so/r/bZWW9L", // ← swap for a simple "notify me" form if you make one
+  goodreadsUrl: "https://www.goodreads.com/user/show/206825452-tuong-do",   // author's Goodreads page
   authorBio:
     "Tuong Do has spent his career building data platforms and AI systems — the kind of plumbing that quietly decides what the world sees. Halcyon is what happens when he asks what that plumbing might want. He lives in North Carolina.",
 
