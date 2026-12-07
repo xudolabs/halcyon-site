@@ -33,6 +33,8 @@ window.HALCYON = {
       kicker: "How much of you is still you?",
       details: ["~128,000 words", "Book one of three", "Adult techno-thriller"],
       excerpt: "trigger",
+      buyUrl: "https://www.amazon.com/dp/B0HTWW9MD4",   // Amazon pre-order page
+      buyLabel: "Pre-order on Amazon",
     },
     {
       slug: "cascade",

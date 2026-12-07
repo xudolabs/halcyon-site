@@ -46,7 +46,8 @@ $("#books").innerHTML = C.books.map(b => `
       ${b.kicker ? `<p class="kicker">${esc(b.kicker)}</p>` : ""}
       <ul class="facts">${b.details.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
       <div class="ctas" style="justify-content:flex-start">
-        ${EX[b.excerpt] ? `<a class="btn" href="#read-${b.slug}" style="background:var(--acc);border-color:var(--acc)">Read the opening</a>
+        ${b.buyUrl ? `<a class="btn" href="${esc(b.buyUrl)}" target="_blank" rel="noopener" style="background:var(--acc);border-color:var(--acc)">${esc(b.buyLabel || "Buy the book")}</a>` : ""}
+        ${EX[b.excerpt] ? `<a class="btn${b.buyUrl ? " ghost" : ""}" href="#read-${b.slug}"${b.buyUrl ? "" : ` style="background:var(--acc);border-color:var(--acc)"`}>Read the opening</a>
                            <a class="btn ghost" href="#advance-readers">Advance copies</a>`
                         : `<a class="btn ghost" href="${esc(C.newsletterUrl)}" target="_blank" rel="noopener">Get updates</a>`}
       </div>
@@ -196,7 +197,7 @@ function paginate(){
     {kind:"title", html:`<div class="tpage"><div class="s">${esc(C.series.toUpperCase())} • BOOK ${esc(b.number.toUpperCase())}</div><div class="big">${esc(b.title)}</div><div class="a">${esc(C.author.toUpperCase())}</div></div>`},
     {kind:"note", html:`<div class="tpage"><p>This excerpt is taken from an advance draft and may change before publication.</p><p>© ${new Date().getFullYear()} ${esc(C.author)}. All rights reserved.</p></div>`},
     ...flowed.map(f => ({kind:"text", ...f})),
-    {kind:"end", html:`<div class="tpage"><div class="s">END OF EXCERPT</div><div class="big" style="font-size:2em">Keep reading</div><p>Advance readers get the full manuscript of ${esc(b.title)} before release.</p><a class="btn" href="${esc(C.arcUrl)}" target="_blank" rel="noopener">Join the advance readers</a></div>`}
+    {kind:"end", html:`<div class="tpage"><div class="s">END OF EXCERPT</div><div class="big" style="font-size:2em">Keep reading</div><p>Advance readers get the full manuscript of ${esc(b.title)} before release.</p>${b.buyUrl ? `<a class="btn" href="${esc(b.buyUrl)}" target="_blank" rel="noopener">${esc(b.buyLabel || "Buy the book")}</a> ` : ""}<a class="btn" href="${esc(C.arcUrl)}" target="_blank" rel="noopener">Join the advance readers</a></div>`}
   ];
 }
 
