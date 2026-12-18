@@ -7,8 +7,6 @@ window.HALCYON = {
   series: "Halcyon",
   author: "Tuong Do",
   tagline: "A techno-thriller trilogy",
-  arcUrl: "https://tally.so/r/bZWW9L",   // Trigger ARC team sign-up (Tally)
-  newsletterUrl: "https://tally.so/r/bZWW9L", // ← swap for a simple "notify me" form if you make one
   goodreadsUrl: "https://www.goodreads.com/user/show/206825452-tuong-do",   // author's Goodreads page
   authorBio:
     "Tuong Do has spent his career building data platforms and AI systems — the kind of plumbing that quietly decides what the world sees. Halcyon is what happens when he asks what that plumbing might want. He lives in North Carolina.",
@@ -18,7 +16,7 @@ window.HALCYON = {
       slug: "trigger",
       number: "One",
       title: "Trigger",
-      status: "Advance readers wanted",
+      status: "Available for pre-order",
       accent: "#d4ad57",
       cover: "assets/covers/trigger.jpg",
       bg: "assets/bg/trigger.jpg",          // blurred section background (make with tools/make_bg.py)
@@ -34,9 +32,8 @@ window.HALCYON = {
       kicker: "How much of you is still you?",
       details: ["~128,000 words", "Book one of three", "Adult techno-thriller"],
       excerpt: "trigger",
-      // Pre-order button hidden while the ARC sign-up is open. To show it again, remove the // on the next two lines.
-      // buyUrl: "https://www.amazon.com/dp/B0HTWW9MD4",   // Amazon pre-order page
-      // buyLabel: "Pre-order on Amazon",
+      buyUrl: "https://www.amazon.com/dp/B0HTWW9MD4",   // Amazon pre-order page (Kindle)
+      buyLabel: "Pre-order on Amazon",
     },
     {
       slug: "cascade",
