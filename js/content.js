@@ -16,7 +16,9 @@ window.HALCYON = {
       slug: "trigger",
       number: "One",
       title: "Trigger",
-      status: "Available for pre-order",
+      status: "Pre-order now",
+      release: "January 12, 2027",          // shown as "Out …" next to the pre-order buttons
+      releaseShort: "Jan 12",
       accent: "#d4ad57",
       cover: "assets/covers/trigger.jpg",
       bg: "assets/bg/trigger.jpg",          // blurred section background (make with tools/make_bg.py)
@@ -39,7 +41,11 @@ window.HALCYON = {
       slug: "cascade",
       number: "Two",
       title: "Cascade",
-      status: "In revision",
+      status: "Pre-order now",
+      release: "March 30, 2027",
+      releaseShort: "Mar 30",
+      buyUrl: "https://www.amazon.com/dp/B0HXG6FD1T",   // Amazon pre-order page (Kindle)
+      buyLabel: "Pre-order on Amazon",
       accent: "#e2a64a",
       cover: "assets/covers/cascade.jpg",
       bg: "assets/bg/cascade.jpg",          // blurred section background (make with tools/make_bg.py)
@@ -59,7 +65,11 @@ window.HALCYON = {
       slug: "respite",
       number: "Three",
       title: "Respite",
-      status: "In revision",
+      status: "Coming soon",
+      release: "May 11, 2027",
+      releaseShort: "May 11",
+      // buyUrl: "",   // ← add the Amazon pre-order link here when it exists
+      // buyLabel: "Pre-order on Amazon",
       accent: "#e8b85a",
       cover: "assets/covers/respite.jpg",
       bg: "assets/bg/respite.jpg",          // blurred section background (make with tools/make_bg.py)

@@ -35,10 +35,10 @@ $("#books").innerHTML = C.books.map(b => `
 <section class="band book" id="${b.slug}" style="--acc:${b.accent}">
   ${b.bg ? `<div class="bg" style="background-image:url('${esc(b.bg)}')"></div>` : ""}
   <div class="wrap">
-    <a class="stage" href="#${EX[b.excerpt] ? "read" : "soon"}-${b.slug}" aria-label="${EX[b.excerpt] ? "Read the opening of " + esc(b.title) : esc(b.title) + ": coming soon"}">${book3d(b)}
-      <span class="hint">${EX[b.excerpt] ? "Read the opening" : "Coming soon"}</span></a>
+    <a class="stage" href="#${EX[b.excerpt] ? "read" : "soon"}-${b.slug}" aria-label="${EX[b.excerpt] ? "Read the opening of " + esc(b.title) : esc(b.title) + (b.release ? ": out " + esc(b.release) : ": coming soon")}">${book3d(b)}
+      <span class="hint">${EX[b.excerpt] ? "Read the opening" : (b.release ? "Out " + esc(b.releaseShort || b.release) : "Coming soon")}</span></a>
     <div>
-      <span class="status">${esc(b.status)}</span>
+      <span class="status">${esc(b.status)}</span>${b.release ? `<span class="out">Out ${esc(b.release)}</span>` : ""}
       <p class="label">Halcyon, book ${esc(b.number.toLowerCase())}</p>
       <h2>${esc(b.title)}</h2>
       <p class="hook">${esc(b.hook)}</p>
@@ -60,6 +60,26 @@ $("#bio").textContent = C.authorBio;
 if (C.goodreadsUrl) { const gr = $("#goodreads"); gr.href = C.goodreadsUrl; gr.style.display = ""; }
 $("#yr").textContent = new Date().getFullYear();
 const firstBuy = C.books.find(x => x.buyUrl);
+const buyable = C.books.filter(x => x.buyUrl);
+const pl = document.getElementById("preorder-list");
+const upcoming = C.books.filter(x => !x.buyUrl && x.release);
+const hd = document.getElementById("preorder-title");
+if (hd && buyable.length) hd.textContent = buyable.length === C.books.length ? "Pre-order the trilogy" : `Pre-order ${buyable.length === 1 ? buyable[0].title : "the first " + ["", "", "two", "three"][buyable.length] + " books"}`;
+if (pl) pl.innerHTML = buyable.map(x => `
+  <a class="pcard" href="${esc(x.buyUrl)}" target="_blank" rel="noopener" style="--acc:${x.accent}">
+    ${x.cover ? `<img src="${esc(x.cover)}" alt="">` : ""}
+    <span class="pt">Book ${esc(x.number.toLowerCase())} · ${esc(x.title)}</span>
+    ${x.release ? `<span class="pd">Out ${esc(x.release)}</span>` : ""}
+    <span class="btn" style="background:var(--acc);border-color:var(--acc)">Pre-order on Amazon</span>
+  </a>`).join("") + upcoming.map(x => `
+  <a class="pcard later" href="${esc(C.goodreadsUrl || "#soon-" + x.slug)}"${C.goodreadsUrl ? ' target="_blank" rel="noopener"' : ""} style="--acc:${x.accent}">
+    ${x.cover ? `<img src="${esc(x.cover)}" alt="">` : ""}
+    <span class="pt">Book ${esc(x.number.toLowerCase())} · ${esc(x.title)}</span>
+    <span class="pd">Out ${esc(x.release)}</span>
+    <span class="btn ghost">Pre-orders open soon</span>
+  </a>`).join("");
+const dl = document.getElementById("release-line");
+if (dl) dl.textContent = C.books.filter(x => x.release).map(x => `${x.title} out ${x.releaseShort || x.release}`).join("  ·  ");
 document.querySelectorAll(".js-buy").forEach(a => {
   if (firstBuy) { a.href = firstBuy.buyUrl; a.target = "_blank"; a.rel = "noopener"; }
   else a.style.display = "none";
@@ -200,7 +220,7 @@ function paginate(){
     {kind:"title", html:`<div class="tpage"><div class="s">${esc(C.series.toUpperCase())} • BOOK ${esc(b.number.toUpperCase())}</div><div class="big">${esc(b.title)}</div><div class="a">${esc(C.author.toUpperCase())}</div></div>`},
     {kind:"note", html:`<div class="tpage"><p>This excerpt is taken from an advance draft and may change before publication.</p><p>© ${new Date().getFullYear()} ${esc(C.author)}. All rights reserved.</p></div>`},
     ...flowed.map(f => ({kind:"text", ...f})),
-    {kind:"end", html:`<div class="tpage"><div class="s">END OF EXCERPT</div><div class="big" style="font-size:2em">Keep reading</div><p>${b.buyUrl ? `Pre-order ${esc(b.title)} and the full book arrives on release day.` : `The full book is on its way.`}</p>${b.buyUrl ? `<a class="btn" href="${esc(b.buyUrl)}" target="_blank" rel="noopener">${esc(b.buyLabel || "Buy the book")}</a>` : ""}</div>`}
+    {kind:"end", html:`<div class="tpage"><div class="s">END OF EXCERPT</div><div class="big" style="font-size:2em">Keep reading</div><p>${b.buyUrl ? `Pre-order ${esc(b.title)}${b.release ? `, out ${esc(b.release)},` : ""} and the full book arrives on your device on release day.` : `The full book is on its way.`}</p>${b.buyUrl ? `<a class="btn" href="${esc(b.buyUrl)}" target="_blank" rel="noopener">${esc(b.buyLabel || "Buy the book")}</a>` : ""}</div>`}
   ];
 }
 
@@ -296,12 +316,17 @@ function openSoon(slug){
       <div>
         <p class="label">Halcyon, book ${esc(b.number.toLowerCase())}</p>
         <h2>${esc(b.title)}</h2>
-        <p class="when">Coming soon</p>
+        <p class="when">${b.release ? "Out " + esc(b.release) : "Coming soon"}</p>
         <p class="hook">${esc(b.hook)}</p>
         ${b.kicker ? `<p class="kicker">${esc(b.kicker)}</p>` : ""}
-        <p class="note">${esc(b.title)} is ${esc(b.status.toLowerCase())}. ${firstBuy ? `Start the story with ${esc(firstBuy.title)}, available for pre-order now, and follow` : "Follow"} ${esc(C.author)} on Goodreads to hear the moment ${esc(b.title)} is out.</p>
+        <p class="note">${b.buyUrl
+          ? `${esc(b.title)} is available for pre-order now${b.release ? ` and arrives ${esc(b.release)}` : ""}. ${firstBuy && firstBuy !== b ? `New to the series? Start with ${esc(firstBuy.title)}${firstBuy.release ? `, out ${esc(firstBuy.release)}` : ""}.` : ""}`
+          : b.release
+            ? `${esc(b.title)} arrives ${esc(b.release)}. Pre-orders open soon: follow ${esc(C.author)} on Goodreads to hear the moment they do.${firstBuy ? ` New to the series? Start with ${esc(firstBuy.title)}${firstBuy.release ? `, out ${esc(firstBuy.release)}` : ""}.` : ""}`
+            : `${esc(b.title)} is ${esc(b.status.toLowerCase())}. ${firstBuy ? `Start the story with ${esc(firstBuy.title)}${firstBuy.release ? `, out ${esc(firstBuy.release)}` : ", available for pre-order now"}, and follow` : "Follow"} ${esc(C.author)} on Goodreads to hear the moment ${esc(b.title)} is out.`}</p>
         <div class="ctas" style="justify-content:flex-start">
-          ${firstBuy ? `<a class="btn" href="${esc(firstBuy.buyUrl)}" target="_blank" rel="noopener" style="background:var(--acc);border-color:var(--acc)">Pre-order ${esc(firstBuy.title)}</a>` : ""}
+          ${b.buyUrl ? `<a class="btn" href="${esc(b.buyUrl)}" target="_blank" rel="noopener" style="background:var(--acc);border-color:var(--acc)">Pre-order ${esc(b.title)}</a>` : ""}
+          ${firstBuy && firstBuy !== b ? `<a class="btn${b.buyUrl ? " ghost" : ""}" href="${esc(firstBuy.buyUrl)}" target="_blank" rel="noopener"${b.buyUrl ? "" : ` style="background:var(--acc);border-color:var(--acc)"`}>Pre-order ${esc(firstBuy.title)}</a>` : ""}
           ${C.goodreadsUrl ? `<a class="btn ghost" href="${esc(C.goodreadsUrl)}" target="_blank" rel="noopener">Follow on Goodreads</a>` : ""}
           <a class="btn ghost" href="#read-trigger">Read the opening of Trigger</a>
         </div>
