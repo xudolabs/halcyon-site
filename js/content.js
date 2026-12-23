@@ -58,7 +58,7 @@ window.HALCYON = {
         "Then the hunters learn the truth about Itzel.",
       ],
       kicker: "The fall has already begun.",
-      details: ["~145,000 words", "Book two of three", "Adult techno-thriller"],
+      details: ["~138,000 words", "Book two of three", "Adult techno-thriller"],
       excerpt: "",
     },
     {
@@ -83,7 +83,7 @@ window.HALCYON = {
         "In the end, it comes down to the question on page eleven:",
       ],
       kicker: "Is this still all right?",
-      details: ["~130,000 words", "Book three of three", "Adult techno-thriller"],
+      details: ["~133,000 words", "Book three of three", "Adult techno-thriller"],
       excerpt: "",
     },
   ],
