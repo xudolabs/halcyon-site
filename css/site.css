@@ -127,6 +127,11 @@ a:hover .b3,a:focus-visible .b3{--ry:6deg}
 .arc{background:linear-gradient(180deg,#17140f,#0d0c0b);border-top:1px solid var(--line)}
 .arc .wrap{max-width:900px;text-align:center}
 .arc p{font-size:18px;color:#d4cdbf;margin:14px auto 26px;max-width:56ch}
+.contact{border-top:1px solid var(--line)}
+.contact .wrap{max-width:720px}
+.contact h2{font-size:clamp(32px,4vw,48px)}
+.contact p{font-size:18px;color:#d4cdbf;margin:14px 0 18px;max-width:56ch}
+.contact iframe{display:block;border:0;color-scheme:dark}
 footer{padding:32px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 /* ---------- reader ---------- */
